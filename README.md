@@ -34,7 +34,7 @@ Actions → **Update F-Droid repo** → Run workflow.
 ## Нова версия на апп
 Качете нов релийз с APK (по-висок `versionCode`, подписан с `main-release.jks`) в репото на аппа. Хранилището го хваща до 24 часа, или веднага с Run workflow.
 
-Последни версии в хранилището: Sound BC **1.2**, Real BC **1.1**, SlugSpeed **1.2**, AirPulse **1.2**, MediaStego **1.0.3**, Motion Extraction **1.21**, Temporal FFT **1.6**, Chrono app **1.0.10**.
+Последни версии в хранилището: Sound BC **1.2**, Real BC **1.1**, SlugSpeed **1.2**, AirPulse **1.2**, MediaStego **1.0.3**, Motion Extraction **1.22**, Temporal FFT **1.6**, Chrono app **1.0.10**.
 
 ## Нов апп
 Добавете името на GitHub репото в `apps.txt` и файл `metadata/<applicationId>.yml`.
@@ -77,7 +77,7 @@ Actions → **Update F-Droid repo** → Run workflow.
 ## A new app version
 Publish a new release with an APK (higher `versionCode`, signed with `main-release.jks`) in that app’s repo. The repository picks it up within 24 hours, or immediately with Run workflow.
 
-Latest versions in the repository: Sound BC **1.2**, Real BC **1.1**, SlugSpeed **1.2**, AirPulse **1.2**, MediaStego **1.0.3**, Motion Extraction **1.21**, Temporal FFT **1.6**, Chrono app **1.0.10**.
+Latest versions in the repository: Sound BC **1.2**, Real BC **1.1**, SlugSpeed **1.2**, AirPulse **1.2**, MediaStego **1.0.3**, Motion Extraction **1.22**, Temporal FFT **1.6**, Chrono app **1.0.10**.
 
 ## A new app
 Add the GitHub repo name to `apps.txt` and a `metadata/<applicationId>.yml` file.
