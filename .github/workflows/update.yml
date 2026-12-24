@@ -17,6 +17,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      versions: ${{ steps.versions.outputs.json }}
     steps:
       - uses: actions/checkout@v4
 
@@ -121,6 +123,14 @@ jobs:
           fdroid update --pretty --delete-unknown
           rm -f keystore.p12
 
+      - name: Versions for the README
+        id: versions
+        run: |
+          set -euo pipefail
+          json=$(python update_readme.py versions repo/index-v1.json)
+          echo "$json"
+          echo "json=$json" >> "$GITHUB_OUTPUT"
+
       - name: Prepare site
         run: |
           mkdir -p _site
@@ -145,3 +155,24 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Номерата в README се сменят чак след публикуването, за да не пише версия, която още я няма.
+  # Ако няма нищо ново, не се качва нищо.
+  readme:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Update the versions in README
+        env:
+          VERSIONS: ${{ needs.build.outputs.versions }}
+        run: |
+          set -euo pipefail
+          python3 update_readme.py write README.md
+          if git diff --quiet -- README.md; then echo "README is up to date"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "README: update the latest versions." -- README.md
+          git push origin HEAD:main
